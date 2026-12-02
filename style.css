@@ -1,0 +1,798 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+==================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html,
+body {
+
+    width: 100%;
+    min-height: 100%;
+
+}
+
+body {
+
+    min-height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #6819a0,
+        #210332 75%
+    );
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+img {
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+}
+
+
+/* =================================
+   ESCENARIO VERTICAL
+==================================== */
+
+.escenario {
+
+    position: relative;
+
+    width: min(100vw, 56.31dvh, 550px);
+
+    aspect-ratio: 928 / 1648;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    container-type: inline-size;
+
+    background: #420971;
+
+    box-shadow: 0 0 60px #0007;
+
+}
+
+
+/* =================================
+   PANTALLA DE CARGA
+==================================== */
+
+.pantalla-carga {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background: #420971;
+
+    animation: quitarCarga
+        0.7s ease 3s forwards;
+
+}
+
+.pantalla-carga > img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+}
+
+.carga {
+
+    position: absolute;
+
+    bottom: 4%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 72%;
+
+    height: 1.8%;
+
+    border-radius: 50px;
+
+    border: 2px solid #ffde76;
+
+    background: #35074e;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 15px #ffbc3055;
+
+}
+
+.carga-relleno {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 50px;
+
+    background: linear-gradient(
+        #fff8a5,
+        #ffd237,
+        #ff9600
+    );
+
+    animation: cargar
+        3s ease-in-out forwards;
+
+}
+
+@keyframes cargar {
+
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+
+}
+
+@keyframes quitarCarga {
+
+    to {
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        pointer-events: none;
+
+    }
+
+}
+
+
+/* =================================
+   PANTALLA PRINCIPAL
+==================================== */
+
+.juego {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image: url("fondo.png");
+
+    background-size: 100% 100%;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    overflow: hidden;
+
+}
+
+
+/* =================================
+   ZONA DEL CHANCHITO
+==================================== */
+
+.zona-chanchito {
+
+    position: absolute;
+
+    width: 87%;
+
+    height: 43%;
+
+    left: 50%;
+
+    top: 35%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+}
+
+.chanchito {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center bottom;
+
+    filter: drop-shadow(
+        0 8px 10px #36034466
+    );
+
+    transform-origin: center bottom;
+
+    animation: respirar
+        4s ease-in-out infinite;
+
+}
+
+@keyframes respirar {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.02);
+
+    }
+
+}
+
+
+/* =================================
+   RESPLANDOR
+==================================== */
+
+.resplandor {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: radial-gradient(
+        ellipse,
+        #f6a9ff55,
+        #f7c34322 45%,
+        transparent 70%
+    );
+
+    animation: iluminar
+        5s ease-in-out infinite;
+
+}
+
+@keyframes iluminar {
+
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+}
+
+
+/* =================================
+   MONEDA CAYENDO
+==================================== */
+
+.caida-moneda {
+
+    position: absolute;
+
+    top: 4%;
+
+    left: 49%;
+
+    width: 12%;
+
+    height: 45%;
+
+    z-index: 8;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    perspective: 400px;
+
+}
+
+.caida-moneda img {
+
+    width: 100%;
+
+    display: block;
+
+    filter: drop-shadow(
+        0 0 8px #ffd738
+    );
+
+}
+
+.caida-moneda.animar {
+
+    opacity: 1;
+
+}
+
+.caida-moneda.animar img {
+
+    animation: caerMoneda
+        1.2s ease-in forwards;
+
+}
+
+@keyframes caerMoneda {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+
+            translateY(-170%)
+
+            rotateY(0deg)
+
+            scale(1);
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+    }
+
+    70% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+
+            translateY(230%)
+
+            rotateY(720deg)
+
+            scale(0.35);
+
+    }
+
+}
+
+
+/* =================================
+   PROGRESO
+==================================== */
+
+.progreso {
+
+    position: absolute;
+
+    width: 91%;
+
+    left: 50%;
+
+    bottom: 7%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    text-align: center;
+
+}
+
+.barra {
+
+    width: 100%;
+
+    position: relative;
+
+}
+
+.barra > img {
+
+    width: 100%;
+
+    display: block;
+
+}
+
+.barra-interior {
+
+    position: absolute;
+
+    left: 9.2%;
+
+    right: 9.2%;
+
+    top: 42%;
+
+    bottom: 18%;
+
+    overflow: hidden;
+
+    border-radius: 100px;
+
+}
+
+.barra-relleno {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        #fff6ac,
+
+        #ffdf35 35%,
+
+        #ffac00 80%,
+
+        #e58900
+
+    );
+
+    border-radius: 100px;
+
+    box-shadow: inset 0 2px 5px #fff8;
+
+    transition: width 1s ease;
+
+}
+
+#porcentaje {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 62%;
+
+    transform: translate(-50%, -50%);
+
+    color: white;
+
+    font-size: 6cqw;
+
+    font-weight: 900;
+
+    text-shadow:
+
+        2px 2px 0 #51156e,
+
+        -1px -1px 0 #51156e,
+
+        0 3px 7px #000;
+
+}
+
+
+/* =================================
+   CONTADOR
+==================================== */
+
+.contador {
+
+    margin-top: -1%;
+
+    text-align: center;
+
+}
+
+.contador strong {
+
+    display: block;
+
+    font-size: 7cqw;
+
+    font-weight: 900;
+
+    color: #ffe174;
+
+    text-shadow:
+
+        0 3px 0 #9f5500,
+
+        0 5px 10px #0008;
+
+}
+
+
+/* =================================
+   APARICIÓN DE TOM
+==================================== */
+
+.tom {
+
+    position: absolute;
+
+    width: 97%;
+
+    height: 38%;
+
+    left: 0;
+
+    bottom: 27%;
+
+    z-index: 30;
+
+    pointer-events: none;
+
+    transform: translateX(-120%);
+
+    animation: aparecerTom
+        40s ease-in-out 7s infinite;
+
+}
+
+.tom-callado {
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: 0;
+
+    width: 78%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: left bottom;
+
+}
+
+
+/* =================================
+   TOM ENTRA Y SALE
+==================================== */
+
+@keyframes aparecerTom {
+
+    0% {
+
+        transform: translateX(-120%);
+
+    }
+
+    3% {
+
+        transform: translateX(0);
+
+    }
+
+    27% {
+
+        transform: translateX(0);
+
+    }
+
+    30%, 100% {
+
+        transform: translateX(-120%);
+
+    }
+
+}
+
+
+/* =================================
+   CHANCHITO COMPLETADO
+==================================== */
+
+.completado .resplandor {
+
+    background: radial-gradient(
+
+        ellipse,
+
+        #fff6b8aa,
+
+        #ffbf0066 40%,
+
+        transparent 75%
+
+    );
+
+}
+
+
+/* =================================
+   INDICADOR DE CONEXIÓN
+==================================== */
+
+.conexion {
+
+    position: absolute;
+
+    bottom: 1.5%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    width: 90%;
+
+    font-size: 2.5cqw;
+
+    color: #ffc2ca;
+
+    z-index: 40;
+
+    text-shadow: 0 2px 3px #000;
+
+}
+
+.punto {
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #ff526c;
+
+    box-shadow: 0 0 6px #ff526c;
+
+}
+
+.conexion.online {
+
+    color: #b8ffce;
+
+}
+
+.conexion.online .punto {
+
+    background: #46ed8a;
+
+    box-shadow: 0 0 6px #46ed8a;
+
+}
+
+
+/* =================================
+   MOVIMIENTO REDUCIDO
+==================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .chanchito,
+    .resplandor {
+
+        animation: none;
+
+    }
+
+    .tom,
+    .caida-moneda {
+
+        display: none;
+
+    }
+
+    .pantalla-carga {
+
+        animation-delay: 0s;
+
+    }
+
+    .barra-relleno {
+
+        transition: none;
+
+    }
+
+}
+
+/* =================================
+   PANTALLA GANADORA
+==================================== */
+.pantalla-ganadora {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    background: #39085f;
+    animation: entradaGanadora .45s ease both;
+}
+
+.pantalla-ganadora[hidden] {
+    display: none;
+}
+
+.pantalla-ganadora > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.boton-reclamar {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    top: 83%;
+    height: 11%;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.boton-reclamar:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+@keyframes entradaGanadora {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pantalla-ganadora { animation: none; }
+}
+
+/* MENÚ DE LÍNEAS */
+.menu-lineas { position:absolute; inset:0; z-index:95; background:rgba(0, 0, 0, 0.30); display:grid; place-items:center; }
+.menu-lineas[hidden] { display:none; }
+.panel-lineas { width:94%; height:94%; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; gap:1%; }
+.imagen-lineas { position:relative; width:96%; max-height:82%; aspect-ratio:2/3; flex-shrink:1; }
+.linea { position:absolute; inset:0; width:100%; height:100%; border:0; background: url("botoneslineas.png") center / 100% 100% no-repeat; cursor:pointer; }
+.linea:disabled { filter:grayscale(1) brightness(.65); cursor:default; }
+.linea:focus-visible { filter:brightness(1.2); }
+.linea-1 { clip-path:polygon(0 0,100% 0,100% 23%,60% 23%,60% 20%,36% 20%,36% 23%,0 23%); }
+.linea-2 { clip-path:polygon(0 23%,36% 23%,36% 20%,60% 20%,60% 23%,100% 23%,100% 43%,60% 43%,60% 39.6%,36% 39.6%,36% 43%,0 43%); }
+.linea-3 { clip-path:polygon(0 43%,36% 43%,36% 39.6%,60% 39.6%,60% 43%,100% 43%,100% 62%,60% 62%,60% 58.6%,36% 58.6%,36% 62%,0 62%); }
+.linea-4 { clip-path:polygon(0 62%,36% 62%,36% 58.6%,60% 58.6%,60% 62%,100% 62%,100% 81%,60% 81%,60% 77.5%,36% 77.5%,36% 81%,0 81%); }
+.linea-5 { clip-path:polygon(0 81%,36% 81%,36% 77.5%,60% 77.5%,60% 81%,100% 81%,100% 100%,0 100%); }

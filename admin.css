@@ -1,0 +1,943 @@
+
+/* =============================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+
+    min-height: 100dvh;
+
+    background: radial-gradient(
+        ellipse at top,
+        #542084,
+        #170627 75%
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =============================
+   INICIO DE SESIÓN
+================================ */
+
+.login {
+
+    min-height: calc(100dvh - 40px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.login-contenedor {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding: 28px;
+
+    background: #210b3c;
+
+    border: 1px solid #8750b5;
+
+    border-radius: 24px;
+
+    box-shadow: 0 15px 60px #0007;
+
+    text-align: center;
+
+}
+
+.login-chanchito {
+
+    width: 65%;
+
+    max-width: 220px;
+
+    display: block;
+
+    margin: 15px auto;
+
+    filter: drop-shadow(
+        0 8px 25px #dc4de944
+    );
+
+    animation: respirar
+        4s ease-in-out infinite;
+
+}
+
+.login-contenedor p {
+
+    color: #d1b7e9;
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+}
+
+#formLogin {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    text-align: left;
+
+    margin-top: 24px;
+
+}
+
+#formLogin label {
+
+    font-size: 13px;
+
+    color: #d9bcec;
+
+}
+
+#formLogin input {
+
+    text-align: left;
+
+}
+
+#formLogin .guardar {
+
+    margin-top: 8px;
+
+}
+
+#errorLogin {
+
+    color: #ff9baf;
+
+    font-size: 12px;
+
+    min-height: 16px;
+
+}
+
+
+/* =============================
+   MOSTRAR CONTRASEÑA
+================================ */
+
+.password-contenedor {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.password-contenedor input {
+
+    width: 100%;
+
+    padding-right: 52px;
+
+}
+
+.password-contenedor .ver-password {
+
+    position: absolute;
+
+    right: 5px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    margin: 0;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #c5a1e4;
+
+    cursor: pointer;
+
+}
+
+.password-contenedor .ver-password:hover {
+
+    color: #ffdc45;
+
+    background: #ffffff09;
+
+}
+
+.password-contenedor .ver-password:active {
+
+    transform: translateY(-50%) scale(0.95);
+
+}
+
+
+/* =============================
+   PANEL ADMINISTRATIVO
+================================ */
+
+.panel {
+
+    width: 100%;
+
+    max-width: 480px;
+
+    margin: auto;
+
+    padding: 22px;
+
+    background: #210b3c;
+
+    border: 1px solid #7131a1;
+
+    border-radius: 24px;
+
+    box-shadow: 0 15px 45px #0006;
+
+}
+
+
+/* =============================
+   ENCABEZADO
+================================ */
+
+.encabezado {
+
+    text-align: center;
+
+}
+
+.marca {
+
+    color: #e1b4ff;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+}
+
+h1 {
+
+    color: #ffdc45;
+
+    font-size: clamp(24px, 6vw, 34px);
+
+    margin: 8px 0;
+
+    text-shadow: 0 3px 0 #a45b00;
+
+}
+
+h2 {
+
+    font-size: 17px;
+
+    color: #eee;
+
+    font-weight: normal;
+
+}
+
+h3 {
+
+    text-align: center;
+
+    font-size: 15px;
+
+    color: #d4b8ed;
+
+    margin-bottom: 5px;
+
+}
+
+.beta {
+
+    display: inline-block;
+
+    margin-top: 14px;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    background: #392352;
+
+    color: #e4c6ff;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =============================
+   ESTADO DE CONEXIÓN
+================================ */
+
+.conexion {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 16px 0 0;
+
+    font-size: 12px;
+
+    color: #ff9baf;
+
+}
+
+.punto {
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #ff526c;
+
+    box-shadow: 0 0 8px #ff526c;
+
+}
+
+.conexion.online {
+
+    color: #75e5a0;
+
+}
+
+.conexion.online .punto {
+
+    background: #36e281;
+
+    box-shadow: 0 0 10px #36e281;
+
+}
+
+
+/* =============================
+   CHANCHITO
+================================ */
+
+.vista {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin: 20px 0 0;
+
+    background: radial-gradient(
+        ellipse,
+        #b946ee55,
+        transparent 70%
+    );
+
+}
+
+.vista img {
+
+    width: 75%;
+
+    max-width: 280px;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 10px 15px #0005
+    );
+
+    transform-origin: center bottom;
+
+    animation: respirar
+        4s ease-in-out infinite;
+
+}
+
+@keyframes respirar {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.025);
+
+    }
+
+}
+
+
+/* =============================
+   BARRA DE PROGRESO
+================================ */
+
+.barra {
+
+    width: 95%;
+
+    position: relative;
+
+    margin: 0 auto 20px;
+
+}
+
+.barra img {
+
+    width: 100%;
+
+    display: block;
+
+}
+
+.interior {
+
+    position: absolute;
+
+    left: 9.2%;
+
+    right: 9.2%;
+
+    top: 42%;
+
+    bottom: 18%;
+
+    overflow: hidden;
+
+    border-radius: 100px;
+
+}
+
+#relleno {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        to bottom,
+        #fff6ac,
+        #ffd52c,
+        #ffa600
+    );
+
+    border-radius: 100px;
+
+    transition: width 0.7s ease;
+
+}
+
+#porcentaje {
+
+    position: absolute;
+
+    top: 62%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 19px;
+
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow: 0 2px 5px black;
+
+}
+
+
+/* =============================
+   ESTADÍSTICAS
+================================ */
+
+.estadisticas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-bottom: 24px;
+
+}
+
+.dato {
+
+    background: #32164f;
+
+    border: 1px solid #61328b;
+
+    padding: 14px 5px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dato span {
+
+    display: block;
+
+    color: #d1b7e9;
+
+    font-size: 11px;
+
+}
+
+.dato strong {
+
+    display: block;
+
+    font-size: clamp(19px, 5vw, 28px);
+
+    color: #ffdc45;
+
+    margin-top: 7px;
+
+}
+
+
+/* =============================
+   CONTROLES
+================================ */
+
+.controles {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.controles label {
+
+    font-size: 13px;
+
+    color: #dac4f1;
+
+}
+
+.botones {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+}
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        filter 0.15s,
+        opacity 0.15s;
+
+}
+
+button:hover:not(:disabled) {
+
+    filter: brightness(1.12);
+
+}
+
+button:active:not(:disabled) {
+
+    transform: scale(0.97);
+
+}
+
+button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+}
+
+button:focus-visible,
+input:focus-visible {
+
+    outline: 3px solid #ffdc45;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =============================
+   BOTONES +1 Y -1
+================================ */
+
+.sumar {
+
+    background: linear-gradient(
+        #26b66e,
+        #16834c
+    );
+
+}
+
+.restar {
+
+    background: linear-gradient(
+        #994ad6,
+        #7130ab
+    );
+
+}
+
+.sumar,
+.restar {
+
+    min-height: 85px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 12px 6px;
+
+}
+
+.sumar strong,
+.restar strong {
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+}
+
+.sumar span,
+.restar span {
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+/* =============================
+   CONFIGURACIÓN DE META
+================================ */
+
+.configuracion {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    background: #2b1245;
+
+    border: 1px solid #61328b;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    margin-top: 8px;
+
+}
+
+input {
+
+    width: 100%;
+
+    min-width: 0;
+
+    background: #190b2a;
+
+    border: 1px solid #7845a6;
+
+    border-radius: 9px;
+
+    padding: 13px;
+
+    color: white;
+
+    font-size: 16px;
+
+    text-align: center;
+
+}
+
+.guardar {
+
+    background: linear-gradient(
+        #ffdd52,
+        #efa915
+    );
+
+    color: #402600;
+
+}
+
+.reiniciar {
+
+    background: #481d35;
+
+    border: 1px solid #8c354a;
+
+    color: #ff9baf;
+
+    margin-top: 8px;
+
+}
+
+
+/* =============================
+   ESTADO DEL GUARDADO
+================================ */
+
+#estado {
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #75e5a0;
+
+    background: #19352f;
+
+    border: 1px solid #306b4b;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    margin: 22px 0 15px;
+
+}
+
+#estado.error {
+
+    color: #ff9baf;
+
+    background: #481d35;
+
+    border-color: #8c354a;
+
+}
+
+
+/* =============================
+   CUENTA ADMINISTRATIVA
+================================ */
+
+.cuenta {
+
+    padding: 16px;
+
+    margin: 18px 0;
+
+    background: #2b1245;
+
+    border: 1px solid #61328b;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+}
+
+.cuenta span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #c8b3e0;
+
+}
+
+.cuenta strong {
+
+    display: block;
+
+    margin: 8px 0 16px;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.salir {
+
+    background: #392352;
+
+    border: 1px solid #7845a6;
+
+    color: #e4c6ff;
+
+}
+
+
+/* =============================
+   PIE DE PÁGINA
+================================ */
+
+footer {
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: #a58bbc;
+
+    border-top: 1px solid #50306c;
+
+    padding-top: 14px;
+
+}
+
+
+/* =============================
+   CELULARES
+================================ */
+
+@media (max-width: 480px) {
+
+    body {
+
+        padding: 10px;
+
+    }
+
+    .panel {
+
+        padding: 16px;
+
+    }
+
+    .login {
+
+        min-height: calc(100dvh - 20px);
+
+    }
+
+    .login-contenedor {
+
+        padding: 22px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vista img,
+    .login-chanchito {
+
+        animation: none;
+
+    }
+
+    #relleno {
+
+        transition: none;
+
+    }
+
+}

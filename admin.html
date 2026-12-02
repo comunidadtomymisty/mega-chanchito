@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mega Chanchito - Administración</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section id="login" class="login">
+
+        <div class="login-contenedor">
+
+            <span class="marca">COMUNIDAD TOM</span>
+
+            <h1>MEGA CHANCHITO</h1>
+
+            <img class="login-chanchito"
+                 src="chanchito1.png"
+                 alt="Mega Chanchito">
+
+            <h2>Acceso administrativo</h2>
+
+            <p>Ingresá con tu cuenta autorizada.</p>
+
+            <form id="formLogin">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input type="email"
+                       id="correo"
+                       autocomplete="username"
+                       placeholder="Correo electrónico"
+                       required>
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <div class="password-contenedor">
+
+                    <input type="password"
+                           id="password"
+                           autocomplete="current-password"
+                           placeholder="Contraseña"
+                           required>
+
+                    <button type="button"
+                            id="verPassword"
+                            class="ver-password"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false"
+                            title="Mostrar contraseña">
+
+                        <svg id="iconoOjo"
+                             width="23"
+                             height="23"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M2 12s3.6-7 10-7
+                                     10 7 10 7-3.6 7-10 7
+                                     -10-7-10-7z"/>
+
+                            <circle cx="12"
+                                    cy="12"
+                                    r="3"/>
+
+                            <line id="ojoTachado"
+                                  x1="3"
+                                  y1="3"
+                                  x2="21"
+                                  y2="21"
+                                  hidden/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <button type="submit"
+                        id="entrar"
+                        class="guardar">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <p id="errorLogin" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PANEL ADMINISTRATIVO -->
+
+    <main id="panel" class="panel" hidden>
+
+        <header class="encabezado">
+
+            <span class="marca">COMUNIDAD TOM</span>
+
+            <h1>MEGA CHANCHITO</h1>
+
+            <h2>Panel de administración</h2>
+
+            <span class="beta">
+                BETA 2.1 - ONLINE
+            </span>
+
+            <div id="conexion" class="conexion">
+
+                <span class="punto"></span>
+
+                <span id="textoConexion">
+                    Conectando...
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHANCHITO -->
+
+        <section class="vista">
+
+            <img id="chanchito"
+                 src="chanchito1.png"
+                 alt="Mega Chanchito">
+
+        </section>
+
+
+        <!-- BARRA DE PROGRESO -->
+
+        <div class="barra">
+
+            <img src="barradecarga.png" alt="">
+
+            <div class="interior">
+
+                <div id="relleno"></div>
+
+            </div>
+
+            <span id="porcentaje">0%</span>
+
+        </div>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="estadisticas">
+
+            <div class="dato">
+
+                <span>Integrantes</span>
+
+                <strong id="cantidad">--</strong>
+
+            </div>
+
+            <div class="dato">
+
+                <span>Meta total</span>
+
+                <strong id="meta">--</strong>
+
+            </div>
+
+            <div class="dato">
+
+                <span>Restantes</span>
+
+                <strong id="restantes">--</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLES SIMPLIFICADOS -->
+
+        <section class="controles">
+
+            <h3>Administrar progreso</h3>
+
+            <div class="botones">
+
+                <button id="botonSumar"
+                        class="sumar"
+                        disabled>
+
+                    <strong>+1</strong>
+
+                    <span>Agregar integrante</span>
+
+                </button>
+
+                <button id="botonRestar"
+                        class="restar"
+                        disabled>
+
+                    <strong>−1</strong>
+
+                    <span>Restar integrante</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- CONFIGURACIÓN DE META -->
+
+            <div class="configuracion">
+
+                <h3>Configuración de la meta</h3>
+
+                <label for="nuevaMeta">
+                    Nueva meta total
+                </label>
+
+                <input type="number"
+                       id="nuevaMeta"
+                       min="1"
+                       max="1000000"
+                       step="1"
+                       value="100">
+
+                <button id="guardarMeta"
+                        class="guardar"
+                        disabled>
+
+                    Guardar meta
+
+                </button>
+
+            </div>
+
+
+            <!-- REINICIAR -->
+
+            <button id="reiniciar"
+                    class="reiniciar"
+                    disabled>
+
+                Reiniciar chanchito
+
+            </button>
+
+        </section>
+
+
+        <!-- ESTADO -->
+
+        <p id="estado" role="status">
+
+            Esperando datos de Firebase...
+
+        </p>
+
+
+        <!-- CUENTA ADMINISTRATIVA -->
+
+        <section class="cuenta">
+
+            <span>Sesión iniciada como:</span>
+
+            <strong id="usuarioActual"></strong>
+
+            <button id="cerrarSesion"
+                    class="salir">
+
+                Cerrar sesión
+
+            </button>
+
+        </section>
+
+        <footer>
+
+            Comunidad Tom — Administración
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT Y FIREBASE -->
+
+    <script type="module">
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        import {
+            getDatabase,
+            ref,
+            onValue,
+            runTransaction
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+
+        // CONFIGURACIÓN DE FIREBASE
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyAqSN7oytx_i5ROCmU-Syk6AU7Djz3IVUA",
+
+            authDomain: "mega-chanchit-tom.firebaseapp.com",
+
+            databaseURL: "https://mega-chanchit-tom-default-rtdb.firebaseio.com",
+
+            projectId: "mega-chanchit-tom",
+
+            storageBucket: "mega-chanchit-tom.firebasestorage.app",
+
+            messagingSenderId: "620968964503",
+
+            appId: "1:620968964503:web:259abc5fa9df04e0a2d4d2"
+
+        };
+
+
+        // INICIALIZACIÓN
+
+        const app = initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+
+        const database = getDatabase(app);
+
+        const chanchitoRef = ref(database, "chanchito");
+
+        const conexionRef = ref(database, ".info/connected");
+
+
+        // ADMINISTRADOR AUTORIZADO
+
+        const ADMIN_UID =
+            "ltOm5LGUV7PZIeK2SVEEzkM937g1";
+
+
+        // VARIABLES
+
+        let cantidad = 0;
+        let meta = 100;
+
+        let conectado = false;
+        let datosRecibidos = false;
+        let ocupado = false;
+
+        let cancelarEscucha = null;
+
+        const obtener = id =>
+            document.getElementById(id);
+
+
+        // MOSTRAR Y OCULTAR CONTRASEÑA
+
+        function visibilidadPassword(visible) {
+
+            obtener("password").type =
+                visible ? "text" : "password";
+
+            obtener("ojoTachado").hidden =
+                !visible;
+
+            obtener("verPassword").setAttribute(
+
+                "aria-label",
+
+                visible
+                ? "Ocultar contraseña"
+                : "Mostrar contraseña"
+
+            );
+
+            obtener("verPassword").setAttribute(
+
+                "aria-pressed",
+                String(visible)
+
+            );
+
+            obtener("verPassword").title =
+                visible
+                ? "Ocultar contraseña"
+                : "Mostrar contraseña";
+
+        }
+
+        obtener("verPassword").addEventListener(
+
+            "click",
+
+            () => {
+
+                visibilidadPassword(
+
+                    obtener("password").type === "password"
+
+                );
+
+            }
+
+        );
+
+
+        // INICIO DE SESIÓN
+
+        obtener("formLogin").addEventListener(
+
+            "submit",
+
+            async evento => {
+
+                evento.preventDefault();
+
+                const correo =
+                    obtener("correo").value.trim();
+
+                const password =
+                    obtener("password").value;
+
+                obtener("entrar").disabled = true;
+
+                obtener("errorLogin").textContent =
+                    "Comprobando credenciales...";
+
+                try {
+
+                    await signInWithEmailAndPassword(
+                        auth,
+                        correo,
+                        password
+                    );
+
+                    obtener("password").value = "";
+
+                    visibilidadPassword(false);
+
+                    obtener("errorLogin").textContent = "";
+
+                } catch (error) {
+
+                    obtener("errorLogin").textContent =
+                        "No se pudo iniciar sesión. Revisá tus datos y la conexión.";
+
+                    console.error(error.code);
+
+                } finally {
+
+                    obtener("entrar").disabled = false;
+
+                }
+
+            }
+
+        );
+
+
+        // COMPROBAR USUARIO
+
+        onAuthStateChanged(auth, async usuario => {
+
+            if (cancelarEscucha) {
+
+                cancelarEscucha();
+
+                cancelarEscucha = null;
+
+            }
+
+            datosRecibidos = false;
+
+            actualizarBotones();
+
+            if (!usuario) {
+
+                obtener("login").hidden = false;
+
+                obtener("panel").hidden = true;
+
+                visibilidadPassword(false);
+
+                return;
+
+            }
+
+            if (usuario.uid !== ADMIN_UID) {
+
+                obtener("panel").hidden = true;
+
+                obtener("login").hidden = false;
+
+                await signOut(auth);
+
+                obtener("errorLogin").textContent =
+                    "Usuario no autorizado.";
+
+                return;
+
+            }
+
+            obtener("login").hidden = true;
+
+            obtener("panel").hidden = false;
+
+            obtener("usuarioActual").textContent =
+                usuario.email;
+
+            escucharDatos();
+
+        });
+
+
+        // ESCUCHAR DATOS EN TIEMPO REAL
+
+        function escucharDatos() {
+
+            cancelarEscucha = onValue(
+
+                chanchitoRef,
+
+                snapshot => {
+
+                    const datos = snapshot.val();
+
+                    if (
+
+                        !datos ||
+
+                        !Number.isInteger(datos.cantidad) ||
+
+                        !Number.isInteger(datos.meta) ||
+
+                        datos.meta < 1 ||
+
+                        datos.meta > 1000000 ||
+
+                        datos.cantidad < 0 ||
+
+                        datos.cantidad > datos.meta
+
+                    ) {
+
+                        datosRecibidos = false;
+
+                        mostrarEstado(
+                            "Los datos de Firebase no son válidos.",
+                            true
+                        );
+
+                        actualizarBotones();
+
+                        return;
+
+                    }
+
+                    cantidad = datos.cantidad;
+
+                    meta = datos.meta;
+
+                    datosRecibidos = true;
+
+                    if (
+                        document.activeElement !==
+                        obtener("nuevaMeta")
+                    ) {
+
+                        obtener("nuevaMeta").value = meta;
+
+                    }
+
+                    actualizarPanel();
+
+                    mostrarEstado(
+                        "Datos sincronizados con Firebase"
+                    );
+
+                },
+
+                error => {
+
+                    datosRecibidos = false;
+
+                    mostrarEstado(
+                        "Error al leer la base de datos.",
+                        true
+                    );
+
+                    actualizarBotones();
+
+                    console.error(error);
+
+                }
+
+            );
+
+        }
+
+
+        // ESTADO DE CONEXIÓN
+
+        onValue(conexionRef, snapshot => {
+
+            conectado = snapshot.val() === true;
+
+            obtener("conexion").classList.toggle(
+                "online",
+                conectado
+            );
+
+            obtener("textoConexion").textContent =
+
+                conectado
+                ? "Conectado a Firebase"
+                : "Sin conexión";
+
+            actualizarBotones();
+
+        });
+
+
+        // ACTUALIZAR PANEL
+
+        function actualizarPanel() {
+
+            const porcentaje =
+                cantidad / meta * 100;
+
+            const nivel = Math.min(
+
+                7,
+
+                Math.floor(
+                    porcentaje * 6 / 100
+                ) + 1
+
+            );
+
+            obtener("chanchito").src =
+                "chanchito" + nivel + ".png";
+
+            obtener("cantidad").textContent =
+                cantidad;
+
+            obtener("meta").textContent =
+                meta;
+
+            obtener("restantes").textContent =
+                meta - cantidad;
+
+            obtener("porcentaje").textContent =
+                Math.floor(porcentaje) + "%";
+
+            obtener("relleno").style.width =
+                porcentaje + "%";
+
+            actualizarBotones();
+
+        }
+
+
+        // CONTROL DE BOTONES
+
+        function actualizarBotones() {
+
+            const autorizado =
+                auth.currentUser?.uid === ADMIN_UID;
+
+            const bloqueado =
+
+                !autorizado ||
+
+                !conectado ||
+
+                !datosRecibidos ||
+
+                ocupado;
+
+            obtener("botonSumar").disabled =
+                bloqueado || cantidad >= meta;
+
+            obtener("botonRestar").disabled =
+                bloqueado || cantidad <= 0;
+
+            obtener("guardarMeta").disabled =
+                bloqueado;
+
+            obtener("reiniciar").disabled =
+                bloqueado;
+
+        }
+
+
+        // MENSAJES DEL SISTEMA
+
+        function mostrarEstado(texto, error = false) {
+
+            obtener("estado").textContent = texto;
+
+            obtener("estado").classList.toggle(
+                "error",
+                error
+            );
+
+        }
+
+
+        // GUARDAR CAMBIOS EN FIREBASE
+
+        async function ejecutarCambio(operacion) {
+
+            if (
+
+                !conectado ||
+
+                !datosRecibidos ||
+
+                ocupado ||
+
+                auth.currentUser?.uid !== ADMIN_UID
+
+            ) {
+
+                return;
+
+            }
+
+            ocupado = true;
+
+            actualizarBotones();
+
+            mostrarEstado("Guardando cambios...");
+
+            try {
+
+                const resultado = await runTransaction(
+
+                    chanchitoRef,
+
+                    datos => {
+
+                        if (!datos) return;
+
+                        if (
+
+                            !Number.isInteger(datos.cantidad) ||
+
+                            !Number.isInteger(datos.meta) ||
+
+                            datos.meta < 1 ||
+
+                            datos.meta > 1000000 ||
+
+                            datos.cantidad < 0 ||
+
+                            datos.cantidad > datos.meta
+
+                        ) {
+
+                            return;
+
+                        }
+
+                        return operacion(datos);
+
+                    },
+
+                    { applyLocally: false }
+
+                );
+
+                if (resultado.committed) {
+
+                    mostrarEstado(
+                        "✓ Cambios guardados en Firebase"
+                    );
+
+                } else {
+
+                    mostrarEstado(
+                        "No se aplicó el cambio.",
+                        true
+                    );
+
+                }
+
+            } catch (error) {
+
+                mostrarEstado(
+                    "No se pudo guardar el cambio.",
+                    true
+                );
+
+                console.error(error);
+
+            } finally {
+
+                ocupado = false;
+
+                actualizarBotones();
+
+            }
+
+        }
+
+
+        // SUMAR O RESTAR UN INTEGRANTE
+
+        function modificar(numero) {
+
+            ejecutarCambio(datos => ({
+
+                cantidad: Math.max(
+
+                    0,
+
+                    Math.min(
+
+                        datos.meta,
+
+                        datos.cantidad + numero
+
+                    )
+
+                ),
+
+                meta: datos.meta
+
+            }));
+
+        }
+
+        obtener("botonSumar").addEventListener(
+
+            "click",
+
+            () => modificar(1)
+
+        );
+
+        obtener("botonRestar").addEventListener(
+
+            "click",
+
+            () => modificar(-1)
+
+        );
+
+
+        // CAMBIAR META
+
+        obtener("guardarMeta").addEventListener(
+
+            "click",
+
+            () => {
+
+                const nuevaMeta = Number(
+                    obtener("nuevaMeta").value
+                );
+
+                if (
+
+                    !Number.isInteger(nuevaMeta) ||
+
+                    nuevaMeta < 1 ||
+
+                    nuevaMeta > 1000000 ||
+
+                    nuevaMeta < cantidad
+
+                ) {
+
+                    alert(
+                        "La meta debe ser válida y no puede ser menor al contador."
+                    );
+
+                    return;
+
+                }
+
+                ejecutarCambio(datos => {
+
+                    if (nuevaMeta < datos.cantidad) {
+
+                        return;
+
+                    }
+
+                    return {
+
+                        cantidad: datos.cantidad,
+
+                        meta: nuevaMeta
+
+                    };
+
+                });
+
+            }
+
+        );
+
+
+        // REINICIAR CONTADOR
+
+        obtener("reiniciar").addEventListener(
+
+            "click",
+
+            () => {
+
+                if (
+
+                    confirm(
+                        "¿Estás seguro de que querés reiniciar el contador?"
+                    )
+
+                ) {
+
+                    ejecutarCambio(datos => ({
+
+                        cantidad: 0,
+
+                        meta: datos.meta
+
+                    }));
+
+                }
+
+            }
+
+        );
+
+
+        // CERRAR SESIÓN
+
+        obtener("cerrarSesion").addEventListener(
+
+            "click",
+
+            async () => {
+
+                try {
+
+                    await signOut(auth);
+
+                } catch (error) {
+
+                    mostrarEstado(
+                        "No se pudo cerrar sesión.",
+                        true
+                    );
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>

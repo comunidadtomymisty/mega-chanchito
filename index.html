@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#39085f">
+
+    <title>Comunidad Tom - Mega Chanchito</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="escenario">
+
+        <!-- PANTALLA DE CARGA -->
+
+        <section class="pantalla-carga">
+
+            <img src="pantalladecarga.png"
+                 alt="Cargando Mega Chanchito">
+
+            <div class="carga">
+
+                <div class="carga-relleno"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PANTALLA PRINCIPAL -->
+
+        <main class="juego">
+
+            <!-- CHANCHITO -->
+
+            <div class="zona-chanchito">
+
+                <div class="resplandor"></div>
+
+                <img id="chanchito"
+                     class="chanchito"
+                     src="chanchito1.png"
+                     alt="Mega Chanchito">
+
+                <!-- MONEDA ANIMADA -->
+
+                <div id="caidaMoneda"
+                     class="caida-moneda">
+
+                    <img src="moneda.png" alt="">
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESO -->
+
+            <section class="progreso">
+
+                <div class="barra">
+
+                    <img src="barradecarga.png"
+                         alt="">
+
+                    <div class="barra-interior">
+
+                        <div id="relleno"
+                             class="barra-relleno">
+                        </div>
+
+                    </div>
+
+                    <span id="porcentaje">
+                        --%
+                    </span>
+
+                </div>
+
+                <div class="contador">
+
+                    <strong id="contador">
+                        -- / --
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- TOM -->
+
+            <aside class="tom">
+
+                <img class="tom-callado"
+                     src="tommensaje2.png"
+                     alt="Tom">
+
+            </aside>
+
+
+            <!-- ESTADO DE CONEXIÓN -->
+
+            <div id="conexion" class="conexion">
+
+                <span class="punto"></span>
+
+                <span id="textoConexion">
+                    Conectando...
+                </span>
+
+            </div>
+
+        </main>
+
+        <!-- PANTALLA GANADORA -->
+        <section id="pantallaGanadora" class="pantalla-ganadora" hidden>
+            <img src="pantallaganadora.png"
+                 alt="¡Felicitaciones! El Mega Chanchito llegó al 100%.">
+            <button id="botonReclamar" class="boton-reclamar"
+                    type="button" aria-label="Reclamar premio"></button>
+        </section>
+
+
+        <section id="menuLineas" class="menu-lineas" hidden aria-label="Elegir línea">
+            <div class="panel-lineas">
+                <div class="imagen-lineas">
+                    <button type="button" class="linea linea-1" data-linea="1" aria-label="Línea 1"></button>
+                    <button type="button" class="linea linea-2" data-linea="2" aria-label="Línea 2"></button>
+                    <button type="button" class="linea linea-3" data-linea="3" aria-label="Línea 3"></button>
+                    <button type="button" class="linea linea-4" data-linea="4" aria-label="Línea 4"></button>
+                    <button type="button" class="linea linea-5" data-linea="5" aria-label="Línea 5"></button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- FIREBASE -->
+
+    <script type="module">
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+        import {
+            getDatabase,
+            ref,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+
+        // CONFIGURACIÓN
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyAqSN7oytx_i5ROCmU-Syk6AU7Djz3IVUA",
+
+            authDomain: "mega-chanchit-tom.firebaseapp.com",
+
+            databaseURL: "https://mega-chanchit-tom-default-rtdb.firebaseio.com",
+
+            projectId: "mega-chanchit-tom",
+
+            storageBucket: "mega-chanchit-tom.firebasestorage.app",
+
+            messagingSenderId: "620968964503",
+
+            appId: "1:620968964503:web:259abc5fa9df04e0a2d4d2"
+
+        };
+
+
+        // CONEXIÓN
+
+        const app = initializeApp(firebaseConfig);
+
+        const database = getDatabase(app);
+
+        const chanchitoRef = ref(
+            database,
+            "chanchito"
+        );
+
+        const conexionRef = ref(
+            database,
+            ".info/connected"
+        );
+
+
+        // ELEMENTOS
+
+        const obtener = id =>
+            document.getElementById(id);
+
+        let cantidadAnterior = null;
+
+        let nivelAnterior = 1;
+
+        let temporizador = null;
+
+        let conectado = false;
+
+        let errorProgreso = null;
+
+
+        // ESTADO DE CONEXIÓN
+
+        function actualizarConexion() {
+
+            obtener("conexion").classList.toggle(
+                "online",
+                conectado && !errorProgreso
+            );
+
+            obtener("textoConexion").textContent =
+
+                errorProgreso ||
+
+                (
+                    conectado
+
+                    ? "Actualización en tiempo real"
+
+                    : "Sin conexión"
+                );
+
+        }
+
+
+        // PRECARGAR LOS SIETE CHANCHITOS
+
+        for (let i = 1; i <= 7; i++) {
+
+            const imagen = new Image();
+
+            imagen.src = "chanchito" + i + ".png";
+
+        }
+
+
+        // ANIMACIÓN DE MONEDA
+
+        function animarMoneda() {
+
+            const moneda = obtener("caidaMoneda");
+
+            clearTimeout(temporizador);
+
+            moneda.classList.remove("animar");
+
+            void moneda.offsetWidth;
+
+            moneda.classList.add("animar");
+
+            temporizador = setTimeout(() => {
+
+                moneda.classList.remove("animar");
+
+            }, 1200);
+
+        }
+
+
+        // ACTUALIZAR EL CHANCHITO
+
+        function actualizar(cantidad, meta) {
+
+            const porcentaje =
+                cantidad / meta * 100;
+
+            const nivel = Math.min(
+
+                7,
+
+                Math.floor(
+                    porcentaje * 6 / 100
+                ) + 1
+
+            );
+
+
+            // CAMBIAR IMAGEN
+
+            if (nivel !== nivelAnterior) {
+
+                obtener("chanchito").src =
+                    "chanchito" + nivel + ".png";
+
+                nivelAnterior = nivel;
+
+            }
+
+
+            // BARRA Y PORCENTAJE
+
+            obtener("relleno").style.width =
+                porcentaje + "%";
+
+            obtener("porcentaje").textContent =
+                Math.floor(porcentaje) + "%";
+
+
+            // CONTADOR
+
+            obtener("contador").textContent =
+                cantidad + " / " + meta;
+
+
+            // MONEDA CUANDO AUMENTA EL CONTADOR
+
+            if (
+
+                cantidadAnterior !== null &&
+
+                cantidad > cantidadAnterior
+
+            ) {
+
+                animarMoneda();
+
+            }
+
+            cantidadAnterior = cantidad;
+
+
+            // ESTADO COMPLETO
+
+            document.querySelector(".juego")
+                .classList.toggle(
+                    "completado",
+                    cantidad === meta
+                );
+
+            obtener("pantallaGanadora").hidden = cantidad !== meta;
+            if (cantidad !== meta) obtener("menuLineas").hidden = true;
+
+        }
+
+
+        // ESCUCHAR FIREBASE EN TIEMPO REAL
+
+        onValue(
+
+            chanchitoRef,
+
+            snapshot => {
+
+                const datos = snapshot.val();
+
+                if (
+
+                    !datos ||
+
+                    !Number.isInteger(datos.cantidad) ||
+
+                    !Number.isInteger(datos.meta) ||
+
+                    datos.meta < 1 ||
+
+                    datos.cantidad < 0 ||
+
+                    datos.cantidad > datos.meta
+
+                ) {
+
+                    errorProgreso =
+                        "Progreso no disponible.";
+
+                    actualizarConexion();
+
+                    return;
+
+                }
+
+                errorProgreso = null;
+
+                actualizar(
+                    datos.cantidad,
+                    datos.meta
+                );
+
+                actualizarConexion();
+
+            },
+
+            error => {
+
+                errorProgreso =
+                    "No se pudo consultar el progreso.";
+
+                actualizarConexion();
+
+                console.error(error);
+
+            }
+
+        );
+
+
+        // INDICADOR DE CONEXIÓN
+
+        onValue(conexionRef, snapshot => {
+
+            conectado =
+                snapshot.val() === true;
+
+            actualizarConexion();
+
+        });
+
+        // SELECCIÓN DE LÍNEA (solo navegador; no modifica Firebase)
+        const numerosLineas = ["5491162804365", "5491160355667", "5491154810152", "5491154810138", "5491162804382"];
+        const mensajeGanador = "¡Hola! 🐷🎉\nEl Mega Chanchito se llenó.\nQuisiera reclamar mi premio del 30%.";
+        const claveLinea = "megaChanchito.lineaElegida.v1";
+        const botonesLineas = [...document.querySelectorAll(".linea")];
+        function leerLinea() {
+            const valor = Number(localStorage.getItem(claveLinea));
+            return Number.isInteger(valor) && valor >= 1 && valor <= 5 ? valor : 0;
+        }
+        function actualizarLineas() {
+            try {
+                const elegida = leerLinea();
+                botonesLineas.forEach(boton => {
+                    const n = Number(boton.dataset.linea);
+                    boton.disabled = elegida !== 0 && n !== elegida;
+                    boton.setAttribute("aria-pressed", String(n === elegida));
+                });
+            } catch {
+                botonesLineas.forEach(b => b.disabled = true);
+                alert("Habilitá el almacenamiento del navegador para continuar.");
+            }
+        }
+        obtener("botonReclamar").addEventListener("click", () => {
+            if (obtener("pantallaGanadora").hidden) return;
+            actualizarLineas();
+            obtener("menuLineas").hidden = false;
+            botonesLineas.find(b => !b.disabled)?.focus();
+        });
+        botonesLineas.forEach(boton => boton.addEventListener("click", () => {
+            if (obtener("pantallaGanadora").hidden || obtener("menuLineas").hidden) return;
+            const n = Number(boton.dataset.linea);
+            try {
+                const elegida = leerLinea();
+                if (elegida && elegida !== n) { actualizarLineas(); return; }
+                localStorage.setItem(claveLinea, String(n));
+                actualizarLineas();
+                window.location.href = "https://wa.me/" + numerosLineas[n-1] + "?text=" + encodeURIComponent(mensajeGanador);
+            } catch {
+                alert("No se pudo guardar la selección. Revisá el almacenamiento del navegador.");
+            }
+        }));
+        window.addEventListener("storage", evento => {
+            if (evento.key === claveLinea || evento.key === null) actualizarLineas();
+        });
+
+    </script>
+
+</body>
+
+</html>
